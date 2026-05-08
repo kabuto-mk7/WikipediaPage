@@ -1,0 +1,334 @@
+:root {
+  --bg: #020a18;
+  --surface: #081221;
+  --surface-2: #0b182d;
+  --text: #f5f7fb;
+  --muted: #a8b1c2;
+  --line: #3b5174;
+  --line-soft: #2d4164;
+  --link: #7aa7ff;
+  --link-hover: #b2cbff;
+  --accent: #9bbcff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Helvetica Neue", "Helvetica", "Liberation Sans", "Arial", sans-serif;
+  font-size: 1.6rem;
+  color: var(--text);
+  background:
+    radial-gradient(100rem 58rem at 50% -24%, #1d3e7a4d, transparent 68%),
+    linear-gradient(90deg, #071428 0%, #021130 45%, #03163a 55%, #071428 100%);
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+.wiki-header {
+  border-bottom: 1px solid var(--line);
+  background: #041128cc;
+  backdrop-filter: blur(0.5rem);
+}
+
+.wiki-header-inner {
+  width: min(128rem, calc(100% - 3.2rem));
+  margin: 0 auto;
+  min-height: 5.4rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.wiki-logo {
+  font-family: "Linux Libertine", "Hoefler Text", Georgia, "Times New Roman", Times, serif;
+  font-size: 2.5rem;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+.wiki-search {
+  width: min(52rem, 100%);
+  justify-self: center;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 0.2rem;
+  color: var(--muted);
+  min-height: 3.4rem;
+  padding: 0 1.2rem;
+}
+
+.wiki-home {
+  font-size: 1.4rem;
+  color: var(--muted);
+}
+
+.wiki-shell {
+  width: min(128rem, calc(100% - 3.2rem));
+  margin: 1.6rem auto 2.4rem;
+  display: grid;
+  grid-template-columns: 22rem minmax(0, 1fr) 30rem;
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.wiki-sidebar,
+.wiki-infobox,
+.wiki-article {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.wiki-sidebar {
+  padding: 1.2rem;
+  position: sticky;
+  top: 1rem;
+}
+
+.sidebar-title {
+  margin: 0 0 0.8rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sidebar-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar-list li + li {
+  margin-top: 0.6rem;
+}
+
+.sidebar-list a {
+  display: block;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.2rem;
+}
+
+.sidebar-list a[aria-current="page"] {
+  background: #12284a;
+  color: #d8e5ff;
+  font-weight: 700;
+}
+
+.wiki-article {
+  min-width: 0;
+  padding: 1.6rem 2rem 2.4rem;
+}
+
+.article-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.article-tools a {
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.8rem;
+  font-size: 1.3rem;
+  background: var(--surface-2);
+}
+
+.article-title {
+  margin: 0;
+  font-family: "Linux Libertine", "Hoefler Text", Georgia, "Times New Roman", Times, serif;
+  font-size: clamp(3rem, 1.8vw + 1.8rem, 4.4rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.article-subtitle {
+  margin: 0.5rem 0 1.4rem;
+  color: var(--muted);
+  font-size: 1.35rem;
+}
+
+.lead {
+  font-size: 1.75rem;
+  line-height: 1.65;
+}
+
+.toc {
+  margin: 1.6rem 0 2rem;
+  border: 1px solid var(--line-soft);
+  background: var(--surface-2);
+  padding: 1.2rem;
+}
+
+.toc h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.7rem;
+  font-family: "Linux Libertine", "Hoefler Text", Georgia, "Times New Roman", Times, serif;
+  font-weight: 400;
+}
+
+.toc ol {
+  margin: 0;
+  padding-left: 1.8rem;
+}
+
+.toc li + li {
+  margin-top: 0.4rem;
+}
+
+.article-section h2 {
+  margin: 0 0 0.8rem;
+  font-size: 2.35rem;
+  font-family: "Linux Libertine", "Hoefler Text", Georgia, "Times New Roman", Times, serif;
+  font-weight: 400;
+  border-bottom: 1px solid var(--line-soft);
+  padding-bottom: 0.45rem;
+}
+
+.article-section p,
+.article-section li {
+  line-height: 1.7;
+}
+
+.article-section + .article-section {
+  margin-top: 1.9rem;
+}
+
+.article-section ul {
+  margin: 0.7rem 0 0;
+  padding-left: 2.1rem;
+}
+
+.wiki-infobox {
+  position: sticky;
+  top: 1rem;
+  padding: 1rem;
+}
+
+.infobox-title {
+  margin: 0;
+  text-align: center;
+  font-size: 1.9rem;
+  font-family: "Linux Libertine", "Hoefler Text", Georgia, "Times New Roman", Times, serif;
+  font-weight: 400;
+  padding: 0.8rem;
+  border: 1px solid var(--line-soft);
+  background: var(--surface-2);
+}
+
+.infobox {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.9rem;
+  font-size: 1.4rem;
+}
+
+.infobox th,
+.infobox td {
+  border: 1px solid var(--line-soft);
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.infobox th {
+  width: 40%;
+  color: var(--muted);
+  font-weight: 600;
+  background: #0f1f37;
+}
+
+.article-footer {
+  margin-top: 2.1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: 1.3rem;
+}
+
+@media (max-width: 1080px) {
+  .wiki-shell {
+    grid-template-columns: minmax(0, 1fr) 28rem;
+  }
+
+  .wiki-sidebar {
+    grid-column: 1 / -1;
+    position: static;
+  }
+
+  .sidebar-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .sidebar-list li + li {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .wiki-header-inner {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    padding: 1rem 0;
+  }
+
+  .wiki-search {
+    width: 100%;
+  }
+
+  .wiki-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .wiki-infobox {
+    position: static;
+  }
+
+  .sidebar-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .wiki-shell,
+  .wiki-header-inner {
+    width: min(128rem, calc(100% - 2rem));
+  }
+
+  .wiki-article {
+    padding: 1.2rem 1.4rem 1.8rem;
+  }
+
+  .sidebar-list {
+    grid-template-columns: 1fr;
+  }
+
+  .lead {
+    font-size: 1.6rem;
+  }
+}

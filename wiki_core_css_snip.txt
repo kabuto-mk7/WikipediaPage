@@ -1,0 +1,4 @@
+$raw = Get-Content wikipedia_home.html -Raw
+$start = $raw.IndexOf('.central-textlogo-wrapper')
+$end = $raw.IndexOf('.styled-select')
+if ($start -ge 0 -and $end -gt $start) { $raw.Substring($start, [Math]::Min(22000, $end-$start)) } else { 'markers-not-found' }
